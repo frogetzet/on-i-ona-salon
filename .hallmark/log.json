@@ -1,0 +1,42 @@
+[
+ {
+  "shape": "Letter",
+  "theme": "squeeze",
+  "axes": "light/humanist-serif-sans/cool-warm",
+  "hero": "Poster",
+  "nav": "banner over a retracting bar",
+  "footer": "statement",
+  "imagery": "photographs, user 12",
+  "photos": [
+   "hero-facade-crop",
+   "interior-mural",
+   "interior-manicure",
+   "interior-chair",
+   "facade-evening",
+   "interior-hall",
+   "facade-entrance",
+   "work-bob-back",
+   "work-barber",
+   "work-manicure-pink",
+   "work-bob-side",
+   "work-manicure-pearl",
+   "work-manicure-mint"
+  ],
+  "entry": "index.html",
+  "fingerprint": "Letter/Poster/Rail-Switcher-Grid-Reviews-Split/statement/committed/photo",
+  "sections": [
+   "Hero(Poster)",
+   "Space(Rail)",
+   "Services(Switcher)",
+   "Gallery(Grid)",
+   "Reviews(Band+Letters)",
+   "Contacts(Split+Map)",
+   "Footer(Statement)"
+  ],
+  "signature": "real facade signboard Poster hero over soft sky-blue ground with monumental 4,9 blue reviews band",
+  "waived": [],
+  "prompt": "Beauty salon On i Ona Veliky Novgorod soft sky-blue signboard palette + rose pink accent, 78 services, real reviews, Yandex Maps, 152-FZ privacy",
+  "date": "2026-12-12",
+  "mode": "build"
+ }
+]

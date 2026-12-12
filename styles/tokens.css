@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.125rem, 3.6vw + 0.5rem, 3.5rem);
+  --text-display: clamp(2.35rem, 4.2vw + 0.9rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem);
+  --text-title: clamp(1.25rem, 0.7vw + 0.9rem, 1.5625rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 0.98rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Sky-blue postcard ground anchored to real facade signboard (#2B6994) + soft warm pink accent */
+  --color-paper: oklch(94.8% 0.022 232);
+  --color-paper-2: oklch(90.4% 0.036 232);
+  --color-paper-3: oklch(45% 0.090 238);
+  --color-paper-3-lift: oklch(39% 0.084 239);
+  --color-paper-deep: oklch(33% 0.078 240);
+  --color-ink: oklch(23% 0.044 242);
+  --color-ink-2: oklch(34% 0.045 240);
+  --color-muted: oklch(43% 0.040 238);
+  --color-rule: oklch(78% 0.042 232);
+  --color-rule-deep: oklch(62% 0.065 236);
+  --color-on-deep: oklch(98.4% 0.008 45);
+  --color-on-deep-muted: oklch(91.5% 0.020 230);
+
+  /* Soft blush-rose accent & warm cream postcard sheet */
+  --color-accent: oklch(83% 0.088 8);
+  --color-accent-2: oklch(75% 0.114 8);
+  --color-accent-soft: oklch(93.8% 0.030 10);
+  --color-accent-ink: oklch(23% 0.055 8);
+  --color-focus: oklch(50% 0.165 8);
+  --color-card: oklch(98.4% 0.008 45);
+  --color-card-ink: oklch(23% 0.044 242);
+
+  /* Scrim tokens for Poster hero over real facade photo */
+  --scrim-hero-strong: oklch(26% 0.068 240 / 0.88);
+  --scrim-hero-mid: oklch(30% 0.070 240 / 0.62);
+  --scrim-hero-clear: oklch(34% 0.065 240 / 0);
+  --scrim-backdrop: oklch(18% 0.045 240 / 0.72);
+  --hairline-photo: oklch(23% 0.044 242 / 0.10);
+
+  /* Native Cyrillic display + body pair (2 families, 2 weights: 500 and 700) */
+  --font-display: "Philosopher", Georgia, serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-display);
+
+  --radius-card: 24px;
+  --radius-inner: 16px;
+  --radius-control: 16px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+  --shadow-card: 0 14px 32px -18px oklch(28% 0.065 240 / 0.24);
+  --tracking-display: -0.015em;
+  --display-weight: 700;
+  --banner-height: 112px;
+}

@@ -1,0 +1,21 @@
+{
+  "project": "on-i-ona-salon",
+  "date": "2026-12-12",
+  "signals": {
+    "design_md": null,
+    "brand_spec": ".hallmark/brand-spec.md",
+    "framework": "static-html-css-js",
+    "existing_tokens": null,
+    "product_source": "https://yandex.ru/maps/org/on_i_ona/13605912265/ + https://vk.ru/salonprichesok_on_i_ona",
+    "photos": "15 verified local photographs in assets/images/"
+  },
+  "preserved": [
+    "Real salon signboard steel-cerulean blue (#2B6994 / #2684D6)",
+    "Verbatim Yandex Maps & VK services (77 items), ratings (4,9 / 403 / 178), reviews, phones, address, hours"
+  ],
+  "introduced": [
+    "Hallmark Squeeze theme material adapted to soft sky-blue primary ground, signboard-blue accents, warm cream postcard surface, and tender blush-pink interactive controls",
+    "Cyrillic font pair Philosopher (700) + Manrope (500, 700)",
+    "Static semantic HTML5 + progressive-enhancement JS + privacy.html (152-FZ)"
+  ]
+}

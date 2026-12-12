@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.log
+.playwright-cli/
+.hallmark/tmp/
+.hallmark/salt
+.github/
+node_modules/
