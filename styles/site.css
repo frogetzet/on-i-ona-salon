@@ -836,13 +836,6 @@
   aspect-ratio: 4 / 5;
 }
 
-.postcard__caption {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-ink-2);
-  line-height: 1.4;
-}
-
 /* Section 5: Reviews on deep signboard-blue Squeeze band */
 .reviews-intro {
   display: grid;
