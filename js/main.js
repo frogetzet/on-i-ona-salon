@@ -48,10 +48,10 @@
     });
   }
 
-  /* 3. WAI-ARIA Service Category Switcher */
-  document.querySelectorAll('[data-tabs]').forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+  /* 3. Reusable WAI-ARIA tablist binder (scoped to direct tablist/panels) */
+  const bindTabGroup = (tablist, panels) => {
+    const tabs = Array.from(tablist.querySelectorAll(':scope > [role="tab"]'));
+    if (!tabs.length) return () => {};
 
     const activate = (targetTab, moveFocus) => {
       const panelId = targetTab.getAttribute('aria-controls');
@@ -64,8 +64,7 @@
       });
 
       panels.forEach((panel) => {
-        const active = panel.id === panelId;
-        panel.classList.toggle('is-active', active);
+        panel.classList.toggle('is-active', panel.id === panelId);
       });
 
       if (moveFocus) {
@@ -88,6 +87,39 @@
           activate(tabs[nextIndex], true);
         }
       });
+    });
+
+    return (branchKey) => {
+      const target = tabs.find((t) => t.dataset.branch === branchKey);
+      if (target) activate(target, false);
+    };
+  };
+
+  /* Bind top-level 3-branch switcher */
+  let selectBranchByKey = () => {};
+  const branchSwitcher = document.querySelector('[data-branch-tabs]');
+  if (branchSwitcher) {
+    const branchTablist = branchSwitcher.querySelector('.branch-tabs');
+    const branchPanels = Array.from(branchSwitcher.querySelectorAll('.branch-panel'));
+    if (branchTablist) {
+      selectBranchByKey = bindTabGroup(branchTablist, branchPanels);
+    }
+  }
+
+  /* Bind nested service category tabs inside each branch panel */
+  document.querySelectorAll('[data-tabs]').forEach((branchPanel) => {
+    const catTablist = branchPanel.querySelector('.service-tabs');
+    const catPanels = Array.from(branchPanel.querySelectorAll(':scope > .service-panel'));
+    if (catTablist && catPanels.length) {
+      bindTabGroup(catTablist, catPanels);
+    }
+  });
+
+  /* Branch card "Прайс филиала" quick jump buttons */
+  document.querySelectorAll('[data-select-branch]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const key = link.getAttribute('data-select-branch');
+      if (key) selectBranchByKey(key);
     });
   });
 

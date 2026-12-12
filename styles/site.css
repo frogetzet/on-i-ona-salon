@@ -1,7 +1,7 @@
 /* Hallmark · shape: Letter · genre: playful · theme: Squeeze (deal 2/3, seed cozy-soft-tactile-postcard-9527·af00b2aa·2026-12-12·r0) · job: visit · draw: 3f238c
- * hero: Poster · nav: banner over a retracting bar · footer: statement · imagery: photographs, user 12 · signature: real facade signboard Poster hero over soft sky-blue ground
+ * hero: Poster · nav: banner over a retracting bar · footer: statement · imagery: photographs, user 14 · signature: real facade signboard Poster hero over soft sky-blue ground
  * axes: light/humanist-serif-sans/cool-warm · posture: committed · brand: Он & Она (spec 2026-12-12) · hero-review: fix · 5 findings · 5 resolved · finish-review: subagent · 8 findings · 6 resolved 2 partial · gap: none · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut 2 verbose review cards and moved all 78 services into 2 balanced columns on one warm-cream menu sheet inside a deeper sky band */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, unified 3 branches (171 real services) via two-level branch and category tabs on Squeeze's single warm-cream menu sheet */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -44,6 +44,25 @@
   justify-content: space-between;
   gap: var(--space-xs) var(--space-lg);
   padding-block: var(--space-xs);
+}
+
+.info-banner__branches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.banner-phone {
+  color: var(--color-on-deep);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.banner-phone:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
 }
 
 .info-banner__hours {
@@ -292,7 +311,7 @@
 }
 
 /* Varied surface ladder and section rhythm (Gate 9 + Squeeze alternating bands) */
-.section--space {
+.section--salons {
   padding-top: var(--section-gap-s);
   padding-bottom: var(--section-gap-s);
 }
@@ -303,9 +322,9 @@
   background: var(--color-paper-2);
 }
 
-.section--gallery {
+.section--space {
   padding-top: var(--section-gap);
-  padding-bottom: var(--section-gap);
+  padding-bottom: var(--section-gap-s);
 }
 
 .section--reviews {
@@ -315,7 +334,7 @@
   color: var(--color-on-deep);
 }
 
-.section--contacts {
+.section--gallery {
   padding-top: var(--section-gap-l);
   padding-bottom: var(--section-gap-s);
 }
@@ -341,119 +360,222 @@
   gap: var(--space-md);
 }
 
-/* Section 2: Space Rail */
-.rail-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: var(--rule-bar) solid var(--color-paper-3);
-  border-radius: var(--radius-control);
-  background: var(--color-paper-2);
-  color: var(--color-paper-deep);
-  cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-
-.icon-btn:hover {
-  background: var(--color-card);
-}
-
-.icon-btn:active {
-  transform: translateY(1px);
-}
-
-.rail-wrap {
-  width: 100%;
-  max-width: var(--container);
-  margin-inline: auto;
-}
-
-.rail {
+/* Section 2: Three Salons Grid */
+.salons-grid {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(17rem, 29%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-columns);
-  margin: 0;
-  padding: var(--space-2xs) var(--gutter) var(--space-md);
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  overscroll-behavior-x: contain;
+  align-items: stretch;
 }
 
-.rail__item {
-  scroll-snap-align: start;
+.salon-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  overflow: hidden;
   min-width: 0;
 }
 
-/* Tactile rounded postcard frames */
-.postcard {
+.salon-card__figure {
   margin: 0;
+}
+
+.salon-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.salon-photo > img {
+  object-position: 50% 30%;
+}
+
+.salon-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  min-width: 0;
+}
+
+.salon-card__head {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-2xs);
 }
 
-.photo-trigger {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-card);
-  background: transparent;
-  cursor: pointer;
-  text-align: left;
-  transition: transform var(--dur-short) var(--ease-out);
+.salon-card__head h3 {
+  color: var(--color-paper-deep);
 }
 
-.photo-trigger:hover {
-  transform: translateY(-2px);
+.salon-card__meta {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-paper-3);
 }
 
-.photo-trigger:active {
-  transform: translateY(0);
+.salon-card__note {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  line-height: 1.5;
 }
 
-.photo-frame {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-card);
-  outline: var(--rule-hair) solid var(--hairline-photo);
-  outline-offset: -1px;
+.salon-card__phones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.photo-frame--work {
-  aspect-ratio: 4 / 5;
+.salon-phone {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-xl);
+  color: var(--color-paper-deep);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.postcard__caption {
+.salon-phone--sub {
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--color-ink-2);
-  line-height: 1.4;
 }
 
-/* Section 3: Services Switcher on Squeeze's single warm-cream menu sheet */
-.service-switcher {
+.salon-phone:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-2);
+}
+
+.salon-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-xs);
+}
+
+.salon-btn {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.salon-ext-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-paper-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  white-space: nowrap;
+}
+
+.salon-ext-link:hover {
+  text-decoration-color: var(--color-accent-2);
+}
+
+/* Section 3: 3-Branch Services Switcher on Squeeze's single warm-cream menu sheet */
+.branch-switcher {
   display: grid;
   gap: var(--space-lg);
   min-width: 0;
+}
+
+.branch-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.branch-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-bar) solid var(--color-paper-3);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-paper-deep);
+  font-size: var(--text-md);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+.branch-tab:hover {
+  background: var(--color-card);
+}
+
+.branch-tab:active {
+  transform: translateY(1px);
+}
+
+.branch-tab.is-active,
+.branch-tab[aria-selected="true"] {
+  background: var(--color-paper-3);
+  color: var(--color-on-deep);
+  box-shadow: inset 0 0 0 3px var(--color-accent);
+}
+
+.menu-sheet {
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  color: var(--color-card-ink);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.menu-sheet :focus-visible {
+  outline-color: var(--color-card-ink);
+}
+
+.branch-panel {
+  min-width: 0;
+}
+
+.js .branch-panel:not(.is-active) {
+  display: none;
+}
+
+.branch-panel + .branch-panel {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: var(--rule-bar) solid var(--color-rule);
+}
+
+.branch-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule-bar) solid var(--color-rule);
+  margin-bottom: var(--space-lg);
+}
+
+.branch-panel__bar h3 {
+  color: var(--color-paper-deep);
 }
 
 .service-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
   min-width: 0;
 }
 
@@ -475,7 +597,7 @@
 }
 
 .service-tab:hover {
-  background: var(--color-card);
+  background: var(--color-paper-2);
 }
 
 .service-tab:active {
@@ -489,20 +611,6 @@
   box-shadow: inset 0 0 0 3px var(--color-accent);
 }
 
-/* Squeeze's single raised warm-cream surface for what the visitor pays for */
-.menu-sheet {
-  padding: var(--space-xl);
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-  color: var(--color-card-ink);
-  box-shadow: var(--shadow-card);
-  min-width: 0;
-}
-
-.menu-sheet :focus-visible {
-  outline-color: var(--color-card-ink);
-}
-
 .service-panel {
   min-width: 0;
 }
@@ -512,24 +620,9 @@
 }
 
 .service-panel + .service-panel {
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-xl);
-  border-top: var(--rule-bar) solid var(--color-rule);
-}
-
-.service-panel__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  padding-bottom: var(--space-md);
-  border-bottom: var(--rule-bar) solid var(--color-rule);
-  margin-bottom: var(--space-lg);
-}
-
-.service-panel__head h3 {
-  color: var(--color-paper-deep);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 .service-panel__count {
@@ -644,14 +737,110 @@
   max-width: 54ch;
 }
 
-/* Section 4: Work Gallery Grid (3x2, balanced, no orphans) */
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xl) var(--gap-columns);
-  margin: 0;
+/* Section 4: Space Rail */
+.rail-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
   padding: 0;
+  border: var(--rule-bar) solid var(--color-paper-3);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-2);
+  color: var(--color-paper-deep);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.icon-btn:hover {
+  background: var(--color-card);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.rail-wrap {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(17rem, 29%);
+  gap: var(--gap-columns);
+  margin: 0;
+  padding: var(--space-2xs) var(--gutter) var(--space-md);
   list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  overscroll-behavior-x: contain;
+}
+
+.rail__item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* Tactile rounded postcard frames */
+.postcard {
+  margin: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.photo-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.salon-card__figure .photo-trigger {
+  border-radius: 0;
+}
+
+.photo-trigger:hover {
+  transform: translateY(-2px);
+}
+
+.photo-trigger:active {
+  transform: translateY(0);
+}
+
+.photo-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-card);
+  outline: var(--rule-hair) solid var(--hairline-photo);
+  outline-offset: -1px;
+}
+
+.photo-frame--work {
+  aspect-ratio: 4 / 5;
+}
+
+.postcard__caption {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink-2);
+  line-height: 1.4;
 }
 
 /* Section 5: Reviews on deep signboard-blue Squeeze band */
@@ -673,7 +862,7 @@
 .rating-figure {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: clamp(6.25rem, 13vw, 11.5rem);
+  font-size: clamp(6rem, 12vw, 11rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
   font-variant-numeric: lining-nums tabular-nums;
@@ -716,7 +905,6 @@
   gap: var(--gap-columns);
 }
 
-/* Squeeze tonal step tiles on the blue band: pink stays strictly on accent marks/controls */
 .letter-card {
   display: flex;
   flex-direction: column;
@@ -800,121 +988,17 @@
   color: var(--color-on-deep-muted);
 }
 
-/* Section 6: Contacts & Clean Interactive Yandex Maps Pin Widget */
-.contacts-split {
+/* Section 6: Work Gallery Grid (3x2, balanced, no orphans) */
+.work-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--gap-columns);
-  align-items: stretch;
-}
-
-.contacts-tile {
-  padding: var(--space-xl);
-  border-radius: var(--radius-card);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-}
-
-.facts-list {
-  display: grid;
-  gap: var(--space-md);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.facts-list__row {
-  display: grid;
-  gap: var(--space-2xs);
-  padding-bottom: var(--space-md);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.facts-list__row:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.facts-list dt {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-paper-3);
-}
-
-.facts-list dd {
-  margin: 0;
-  color: var(--color-ink);
-  line-height: 1.5;
-}
-
-.phone-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2xs);
-}
-
-.contact-phone {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: var(--text-xl);
-  color: var(--color-paper-deep);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.contact-phone:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent-2);
-}
-
-.route-column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  min-width: 0;
-}
-
-.route-figure {
-  display: grid;
-  gap: var(--space-sm);
-  margin: 0;
-  flex: 1;
-}
-
-.route-trigger {
-  height: 100%;
-}
-
-.route-photo {
-  display: block;
-  width: 100%;
-  min-height: 400px;
-  height: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-card);
-  outline: var(--rule-hair) solid var(--hairline-photo);
-  outline-offset: -1px;
-}
-
-.route-photo > img {
-  object-position: 50% 35%;
-}
-
-.route-caption {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-ink-2);
-  line-height: 1.45;
-}
-
-.route-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--space-sm);
-}
-
-/* Footer: Statement close in deep signboard blue */
+/* Footer: Statement close with 3 branch phones */
 .site-footer {
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-2xl);
@@ -924,7 +1008,7 @@
 
 .footer-statement {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-xl);
   padding-bottom: var(--space-xl);
   border-bottom: var(--rule-hair) solid var(--color-rule-deep);
 }
@@ -938,12 +1022,29 @@
   text-wrap: balance;
 }
 
+.footer-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg) var(--gap-columns);
+}
+
+.footer-branch {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.footer-branch__addr {
+  font-size: var(--text-sm);
+  color: var(--color-on-deep-muted);
+  font-weight: 700;
+}
+
 .footer-statement__phone {
   display: inline-block;
   width: fit-content;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   color: var(--color-accent);
   text-decoration: none;
   white-space: nowrap;
@@ -1220,7 +1321,7 @@
   .hero__poster {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(270px, 42dvh) 1fr;
-    min-height: calc(100dvh - 124px);
+    min-height: calc(100dvh - 134px);
   }
 
   .hero__media {
@@ -1232,6 +1333,11 @@
     justify-content: center;
     padding: var(--space-xl) var(--space-lg);
     gap: var(--space-md);
+  }
+
+  .salons-grid,
+  .footer-branches {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .section-head--split {
@@ -1260,7 +1366,6 @@
     grid-column: span 12;
   }
 
-  .contacts-split,
   .legal-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1275,16 +1380,17 @@
 }
 
 @media (max-width: 40rem) {
+  .info-banner__branches {
+    gap: var(--space-2xs) var(--space-md);
+    font-size: var(--text-xs);
+  }
+
   .brand {
     font-size: var(--text-lg);
   }
 
   .nav-phone {
     padding: 0 var(--space-sm);
-  }
-
-  .nav-phone__prefix {
-    display: none;
   }
 
   .nav-toggle {
@@ -1297,13 +1403,13 @@
   }
 
   .hero__poster {
-    grid-template-rows: minmax(260px, 40dvh) 1fr;
-    min-height: calc(100dvh - 116px);
+    grid-template-rows: minmax(250px, 38dvh) 1fr;
+    min-height: calc(100dvh - 138px);
     border-radius: var(--radius-inner);
   }
 
   .hero__media {
-    min-height: 260px;
+    min-height: 250px;
   }
 
   .hero__media > img {
@@ -1331,6 +1437,12 @@
     grid-auto-columns: 78%;
   }
 
+  .branch-tab {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 var(--space-md);
+  }
+
   .service-tab {
     padding: 0 var(--space-sm);
   }
@@ -1352,21 +1464,8 @@
   }
 
   .letter-card,
-  .contacts-tile,
   .legal-sheet {
     padding: var(--space-lg);
-  }
-
-  .route-photo {
-    min-height: 280px;
-  }
-
-  .route-actions {
-    justify-content: stretch;
-  }
-
-  .route-actions .btn {
-    width: 100%;
   }
 }
 
@@ -1377,6 +1476,7 @@
   .nav-toggle,
   .icon-btn,
   .photo-trigger,
+  .branch-tab,
   .service-tab,
   .lightbox__close,
   .legal-toc__nav a {
